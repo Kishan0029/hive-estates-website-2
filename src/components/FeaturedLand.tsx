@@ -41,11 +41,11 @@ export function FeaturedLand() {
             Premium Plots
           </span>
           <h2 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tighter text-hive-ink leading-[1.05]">
-            Hive Verified Listings
+            Plots for sale in Belgaum
           </h2>
           <p className="mt-4 text-lg text-neutral-500 leading-relaxed">
-            Hand-picked, Hive Verified land and plots across Belagavi's
-            fastest-growing corridors.
+            Hive Verified residential plot layouts and land in Belagavi, with
+            layout plans for each listing.
           </p>
         </div>
         <div className="flex items-center gap-3">

@@ -1,4 +1,7 @@
 import { Target, Shield, Users, Trophy } from "lucide-react";
+import { Seo } from "../seo/Seo";
+import { PAGE_SEO } from "../seo/pages";
+import { breadcrumbs, organization } from "../seo/schema";
 
 export function AboutPage() {
   const VALUES = [
@@ -26,6 +29,7 @@ export function AboutPage() {
 
   return (
     <div className="pt-24 md:pt-32 pb-20 bg-white min-h-screen">
+      <Seo {...PAGE_SEO.about} jsonLd={[breadcrumbs([["Home", "/"], ["About", "/about"]]), organization()]} />
       <div className="max-w-7xl mx-auto px-5">
         
         {/* Header Section */}
@@ -45,15 +49,17 @@ export function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-24 h-[400px] md:h-[500px]">
           <div className="bg-neutral-100 rounded-[32px] overflow-hidden relative col-span-1 md:col-span-2 shadow-sm">
             <img 
-              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop" 
-              alt="Luxury Home" 
+              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1400&auto=format&fit=crop" 
+              alt="Contemporary house exterior (illustrative photo)"
+              loading="lazy" 
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
           <div className="bg-neutral-100 rounded-[32px] overflow-hidden relative hidden md:block shadow-sm">
             <img 
-              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop" 
-              alt="Modern Interior" 
+              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=800&auto=format&fit=crop" 
+              alt="Modern home interior (illustrative photo)"
+              loading="lazy" 
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>

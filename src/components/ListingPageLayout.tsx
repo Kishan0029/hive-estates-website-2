@@ -9,6 +9,9 @@ interface ListingPageLayoutProps {
   children: ReactNode;
   searchPlaceholder?: string;
   onSearch?: (value: string) => void;
+  initialSearch?: string;
+  /** Full-width content below the results (buyer information, internal links). */
+  footer?: ReactNode;
 }
 
 export function ListingPageLayout({
@@ -18,6 +21,8 @@ export function ListingPageLayout({
   children,
   searchPlaceholder = "Search properties...",
   onSearch,
+  initialSearch,
+  footer,
 }: ListingPageLayoutProps) {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -39,6 +44,8 @@ export function ListingPageLayout({
             <input
               type="text"
               placeholder={searchPlaceholder}
+              aria-label="Search listings"
+              defaultValue={initialSearch}
               onChange={(e) => onSearch?.(e.target.value)}
               className="w-full bg-white border border-neutral-200 rounded-full py-3.5 pl-12 pr-5 text-sm text-hive-ink focus:outline-none focus:border-hive-ink focus:ring-1 focus:ring-hive-ink transition-all shadow-sm"
             />
@@ -79,9 +86,11 @@ export function ListingPageLayout({
 
           {/* Main Content Grid */}
           <div className="flex-1 w-full">
+            <h2 className="sr-only">Available listings</h2>
             {children}
           </div>
         </div>
+        {footer}
       </div>
     </div>
   );

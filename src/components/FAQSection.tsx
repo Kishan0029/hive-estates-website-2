@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "Is there any fee to browse listings?",
-    a: "No. Browsing, searching, and shortlisting properties on Hive Estates is completely free for buyers and renters. You only ever deal directly with the seller.",
+    a: "No. Browsing, searching, and shortlisting properties on Hive Estates is completely free for buyers. You only ever deal directly with the seller.",
   },
   {
     q: "How do I post my own property?",

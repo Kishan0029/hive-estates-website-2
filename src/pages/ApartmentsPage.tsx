@@ -1,9 +1,12 @@
 import { useState, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ListingPageLayout, FilterGroup, FilterRadio } from "../components/ListingPageLayout";
 import { PropertyCard } from "../components/PropertyCard";
 import { useQuery } from "@tanstack/react-query";
 import { getPropertiesByCategory } from "../lib/api";
+import { Seo } from "../seo/Seo";
+import { PAGE_SEO } from "../seo/pages";
+import { breadcrumbs, listingList } from "../seo/schema";
 
 function parsePrice(priceStr: string) {
   const clean = priceStr.replace(/[^0-9.CrL]/g, "");
@@ -82,11 +85,36 @@ export function ApartmentsPage() {
   );
 
   return (
+    <>
+    <Seo
+      {...PAGE_SEO.apartments}
+      jsonLd={[
+        breadcrumbs([["Home", "/"], ["Apartments & Houses", "/apartments"]]),
+        ...(allHomes.length ? [listingList(allHomes)] : []),
+      ]}
+    />
     <ListingPageLayout
-      title="Apartments & Bungalows"
-      subtitle="Discover premium ready-to-move homes with verified ownership."
+      title="Flats, Apartments & Houses in Belgaum"
+      subtitle="Apartments, bungalows and villas for sale in Belagavi."
       sidebar={sidebar}
       onSearch={setSearch}
+      initialSearch={search}
+      footer={
+        <section className="mt-16 max-w-3xl text-neutral-600 leading-relaxed">
+          <h2 className="text-2xl font-bold text-hive-ink">Buying a flat or house in Belgaum: what to ask for</h2>
+          <ul className="mt-3 list-disc pl-5 space-y-2">
+            <li>The registered sale deed and an Encumbrance Certificate.</li>
+            <li>The khata or e-khata and the latest property tax receipt.</li>
+            <li>The approved building plan, plus occupancy and completion certificates where applicable.</li>
+            <li>RERA registration details for projects that require it.</li>
+          </ul>
+          <p className="mt-4">
+            Looking for something specific?{" "}
+            <Link to="/contact" className="underline underline-offset-4 text-hive-ink font-semibold">Tell us your budget and locality</Link>,
+            or browse <Link to="/land" className="underline underline-offset-4 text-hive-ink font-semibold">plots for sale in Belgaum</Link>.
+          </p>
+        </section>
+      }
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {isLoading ? (
@@ -100,12 +128,15 @@ export function ApartmentsPage() {
             ))}
             {filteredListings.length === 0 && (
               <div className="col-span-full py-20 text-center text-neutral-500">
-                No properties found matching your criteria. Try adjusting the filters.
+                {allHomes.length === 0
+                  ? "No apartments or houses are listed right now."
+                  : "No properties found matching your criteria. Try adjusting the filters."}
               </div>
             )}
           </>
         )}
       </div>
     </ListingPageLayout>
+    </>
   );
 }

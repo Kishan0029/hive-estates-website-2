@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { createPublicInquiry } from "../lib/api";
+import { Seo } from "../seo/Seo";
+import { PAGE_SEO } from "../seo/pages";
+import { breadcrumbs, organization } from "../seo/schema";
+import { BUSINESS } from "../seo/site";
 
 export function ContactPage() {
   const [firstName, setFirstName] = useState("");
@@ -44,12 +48,13 @@ export function ContactPage() {
 
   return (
     <div className="pt-24 md:pt-32 pb-20 bg-[#FAFAFA] min-h-screen">
+      <Seo {...PAGE_SEO.contact} jsonLd={[breadcrumbs([["Home", "/"], ["Contact", "/contact"]]), organization()]} />
       <div className="max-w-7xl mx-auto px-5">
 
         {/* Header */}
         <div className="mb-16 text-center max-w-2xl mx-auto">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-hive-green mb-4">
-            Get in Touch
+            Contact Hive Estates, Belagavi
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tighter text-hive-ink leading-[1.05]">
             Let's find your perfect property.
@@ -135,7 +140,7 @@ export function ContactPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-hive-ink focus:ring-1 focus:ring-hive-ink transition-colors" 
-                    placeholder="+91 98765 43210" 
+                    placeholder="Your mobile number" 
                   />
                 </div>
 
@@ -183,11 +188,8 @@ export function ContactPage() {
                 <Phone className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-hive-ink mb-2">Call Us</h3>
-              <p className="text-neutral-500 text-sm leading-relaxed mb-1">
-                Sales: <a href="tel:+919876543210" className="hover:text-hive-ink transition-colors">+91 98765 43210</a>
-              </p>
               <p className="text-neutral-500 text-sm leading-relaxed">
-                Support: <a href="tel:+919876543211" className="hover:text-hive-ink transition-colors">+91 98765 43211</a>
+                <a href={`tel:${BUSINESS.phone}`} className="hover:text-hive-ink transition-colors">{BUSINESS.phoneDisplay}</a>
               </p>
             </div>
 

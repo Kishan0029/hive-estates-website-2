@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { HomePage } from "./pages/HomePage";
@@ -11,14 +11,18 @@ import { PropertyDetailPage } from "./pages/PropertyDetailPage";
 import { PostPropertyPage } from "./pages/PostPropertyPage";
 import { PageTransition } from "./components/PageTransition";
 
-// Admin pages
-import { AdminLayout } from "./pages/admin/AdminLayout";
-import { AdminLoginPage } from "./pages/admin/AdminLoginPage";
-import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
-import { AdminPropertiesPage } from "./pages/admin/AdminPropertiesPage";
-import { AdminNewPropertyPage } from "./pages/admin/AdminNewPropertyPage";
-import { AdminEditPropertyPage } from "./pages/admin/AdminEditPropertyPage";
-import { AdminInquiriesPage } from "./pages/admin/AdminInquiriesPage";
+import { GuidePage, GuidesPage } from "./pages/GuidePages";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { Seo } from "./seo/Seo";
+
+// Admin pages are loaded on demand so buyers never download the admin bundle.
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
+const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage").then((m) => ({ default: m.AdminLoginPage })));
+const AdminDashboardPage = lazy(() => import("./pages/admin/AdminDashboardPage").then((m) => ({ default: m.AdminDashboardPage })));
+const AdminPropertiesPage = lazy(() => import("./pages/admin/AdminPropertiesPage").then((m) => ({ default: m.AdminPropertiesPage })));
+const AdminNewPropertyPage = lazy(() => import("./pages/admin/AdminNewPropertyPage").then((m) => ({ default: m.AdminNewPropertyPage })));
+const AdminEditPropertyPage = lazy(() => import("./pages/admin/AdminEditPropertyPage").then((m) => ({ default: m.AdminEditPropertyPage })));
+const AdminInquiriesPage = lazy(() => import("./pages/admin/AdminInquiriesPage").then((m) => ({ default: m.AdminInquiriesPage })));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -26,6 +30,15 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+function AdminShell({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={null}>
+      <Seo title="Admin | Hive Estates" description="Hive Estates administration." noindex />
+      {children}
+    </Suspense>
+  );
 }
 
 function PublicLayout() {
@@ -41,6 +54,9 @@ function PublicLayout() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/post-property" element={<PostPropertyPage />} />
           <Route path="/property/:slug" element={<PropertyDetailPage />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/guides/:slug" element={<GuidePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PageTransition>
     </div>
@@ -50,11 +66,20 @@ function PublicLayout() {
 export default function App() {
   return (
     <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
+}
+
+/** Router-less tree, shared with the build-time prerender (src/entry-server.tsx). */
+export function AppRoutes() {
+  return (
+    <>
       <ScrollToTop />
       <Routes>
         {/* Admin section — no public navbar/footer */}
-        <Route path="/admin/login" element={<AdminLoginPage />} />
-        <Route path="/admin" element={<AdminLayout />}>
+        <Route path="/admin/login" element={<AdminShell><AdminLoginPage /></AdminShell>} />
+        <Route path="/admin" element={<AdminShell><AdminLayout /></AdminShell>}>
           <Route index element={<AdminDashboardPage />} />
           <Route path="properties" element={<AdminPropertiesPage />} />
           <Route path="properties/new" element={<AdminNewPropertyPage />} />
@@ -74,6 +99,6 @@ export default function App() {
           }
         />
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }

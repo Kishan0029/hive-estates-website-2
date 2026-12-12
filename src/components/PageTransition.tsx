@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 
+// The first page load is shown immediately; only later route changes animate.
+let hasLoaded = false;
+
 export function PageTransition({ children }: { children: React.ReactNode }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(() => !hasLoaded);
 
   useEffect(() => {
+    hasLoaded = typeof window !== "undefined";
     // Double requestAnimationFrame ensures the browser paints the initial opacity-0 state
     // before applying the opacity-100 state, triggering the CSS transition perfectly.
     const timer1 = requestAnimationFrame(() => {

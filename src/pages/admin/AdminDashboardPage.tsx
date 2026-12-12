@@ -12,7 +12,7 @@ export function AdminDashboardPage() {
   const statCards = [
     { label: "Active Listings", value: stats?.activeListings ?? 0, icon: "🏠", accent: "bg-emerald-50 border-emerald-200 text-emerald-700", href: "/admin/properties?status=active" },
     { label: "Pending Drafts", value: stats?.pendingApprovals ?? 0, icon: "⏳", accent: "bg-amber-50 border-amber-200 text-amber-700", href: "/admin/properties?status=draft" },
-    { label: "Sold / Rented", value: stats?.propertiesSold ?? 0, icon: "✓", accent: "bg-neutral-100 border-neutral-200 text-neutral-600", href: "/admin/properties?status=sold" },
+    { label: "Sold", value: stats?.propertiesSold ?? 0, icon: "✓", accent: "bg-neutral-100 border-neutral-200 text-neutral-600", href: "/admin/properties?status=sold" },
     { label: "Total Inquiries", value: stats?.totalInquiries ?? 0, icon: "💬", accent: "bg-blue-50 border-blue-200 text-blue-700", href: "/admin/inquiries" },
   ];
 

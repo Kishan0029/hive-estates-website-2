@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Building2, Home, Map as MapIcon, CheckCircle2, ChevronRight, MapPin, FileText, ArrowLeft, PhoneCall } from "lucide-react";
+import { Seo } from "../seo/Seo";
+import { PAGE_SEO } from "../seo/pages";
+import { breadcrumbs } from "../seo/schema";
 
 const STEPS = ["Property Type", "Location", "Documents"];
 
@@ -80,6 +83,7 @@ Full Address: ${address}`);
 
   return (
     <div className="bg-neutral-50 min-h-screen pt-32 pb-20">
+      <Seo {...PAGE_SEO.postProperty} jsonLd={[breadcrumbs([["Home", "/"], ["Post Property", "/post-property"]])]} />
       <div className="max-w-3xl mx-auto px-5">
         
         {/* Header & Stepper */}
@@ -252,7 +256,7 @@ Full Address: ${address}`);
                       Contact our team directly on WhatsApp to submit your documents and finalize your listing.
                     </p>
                     <a 
-                      href={`https://wa.me/919900000000?text=${whatsappMessage}`}
+                      href={`https://wa.me/919535745513?text=${whatsappMessage}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-white text-neutral-900 font-bold px-8 py-4 rounded-full hover:scale-105 hover:shadow-xl transition-all duration-300 relative z-10"

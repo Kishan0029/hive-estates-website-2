@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BUSINESS } from "../seo/site";
 
 const SocialLinks = [
   {
@@ -50,8 +51,8 @@ export function Footer() {
               <img alt="Hive Estates" className="h-11 w-auto" src="/HIVE.png" />
             </Link>
             <p className="mt-5 text-neutral-600 text-sm leading-relaxed max-w-xs">
-              Belagavi's most trusted real estate marketplace. Every listing
-              verified — so you buy, rent and sell with total confidence.
+              Real estate in Belgaum (Belagavi). Every listing
+              verified — so you buy and sell with total confidence.
             </p>
             <div className="flex gap-3 mt-6">
               {SocialLinks.map((s) => (
@@ -102,6 +103,11 @@ export function Footer() {
                   Land & Plots
                 </Link>
               </li>
+              <li>
+                <Link to="/guides" className="text-sm text-neutral-700 hover:text-neutral-900 font-medium transition-colors">
+                  Buying Guides
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -116,13 +122,13 @@ export function Footer() {
                   <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
                   <circle cx={12} cy={10} r={3} />
                 </svg>
-                <span>2nd Floor, Club Road, Camp, Belagavi, Karnataka 590001</span>
+                <span>{`${BUSINESS.street}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postalCode}`}</span>
               </li>
               <li className="flex items-center gap-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-phone text-neutral-900 shrink-0" aria-hidden="true">
                   <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
                 </svg>
-                <a href="tel:+919876543210" className="hover:text-neutral-900 transition-colors">+91 98765 43210</a>
+                <a href={`tel:${BUSINESS.phone}`} className="hover:text-neutral-900 transition-colors">{BUSINESS.phoneDisplay}</a>
               </li>
               <li className="flex items-center gap-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-mail text-neutral-900 shrink-0" aria-hidden="true">

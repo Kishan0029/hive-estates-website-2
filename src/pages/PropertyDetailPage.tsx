@@ -5,6 +5,9 @@ import { MapPin, Grid, Phone, Share2, BedDouble, Bath, Square, ShieldCheck, File
 import { useQuery } from "@tanstack/react-query";
 import { getPublicPropertyBySlug, getPropertiesByCategory, createPublicInquiry } from "../lib/api";
 import { PropertyCard } from "../components/PropertyCard";
+import { Seo } from "../seo/Seo";
+import { listingAlt, propertyDescription, propertyTitle } from "../seo/property";
+import { breadcrumbs, organization, realEstateListing } from "../seo/schema";
 
 export function PropertyDetailPage() {
   const { slug } = useParams();
@@ -71,9 +74,13 @@ export function PropertyDetailPage() {
     );
   }
 
-  if (error || !listing) {
+  // Keep showing prerendered/cached data if a background refetch fails.
+  if (!listing) {
+    // Only a genuine "no such row" is noindexed, never a temporary network or server error.
+    const missing = (error as { code?: string } | null)?.code === "PGRST116";
     return (
       <div className="pt-32 pb-20 text-center min-h-screen">
+        {missing && <Seo title="Listing not found | Hive Estates" description="This listing is no longer available." noindex />}
         <h1 className="text-3xl font-bold">Listing not found</h1>
         <Link to="/" className="text-hive-ink underline mt-4 block">Return Home</Link>
       </div>
@@ -121,6 +128,21 @@ export function PropertyDetailPage() {
 
   return (
     <>
+      <Seo
+        title={propertyTitle(listing)}
+        description={propertyDescription(listing)}
+        path={`/property/${listing.slug || listing.id}`}
+        image={listing.image}
+        jsonLd={[
+          organization(),
+          realEstateListing(listing),
+          breadcrumbs([
+            ["Home", "/"],
+            isLand ? ["Plots & Land", "/land"] : ["Apartments & Houses", "/apartments"],
+            [listing.title, `/property/${listing.slug || listing.id}`],
+          ]),
+        ]}
+      />
       {/* Inquiry Modal */}
       {inquiryType && createPortal(
         <div className="fixed inset-0 z-[10000] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
@@ -184,7 +206,7 @@ export function PropertyDetailPage() {
                     required
                     value={leadPhone}
                     onChange={(e) => setLeadPhone(e.target.value)}
-                    placeholder="+91 98765 43210"
+                    placeholder="Your mobile number"
                     className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium outline-none focus:border-hive-ink focus:bg-white transition"
                   />
                 </div>
@@ -232,7 +254,7 @@ export function PropertyDetailPage() {
                 <img
                   key={idx}
                   src={imgUrl}
-                  alt={`${listing.title} Photo ${idx + 1}`}
+                  alt={`${listingAlt(listing)}, photo ${idx + 1}`}
                   className="w-full max-w-5xl rounded-lg shadow-2xl object-cover"
                 />
               ))
@@ -251,7 +273,7 @@ export function PropertyDetailPage() {
               <Link to="/" className="hover:text-hive-ink transition-colors">Home</Link>
               <span>/</span>
               <Link to={isLand ? "/land" : "/apartments"} className="hover:text-hive-ink transition-colors">
-                {isLand ? "Land" : "Properties"}
+                {isLand ? "Plots & Land" : "Properties"}
               </Link>
               <span>/</span>
               <span className="text-neutral-900 truncate max-w-[200px] sm:max-w-xs">{listing.title}</span>
@@ -273,19 +295,19 @@ export function PropertyDetailPage() {
           {/* Hero Gallery */}
           <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-2 mb-10 h-[350px] md:h-[500px] rounded-3xl overflow-hidden relative group cursor-pointer" onClick={() => setShowGallery(true)}>
             <div className="md:col-span-2 md:row-span-2 relative h-full overflow-hidden">
-              <img src={galleryImages[0] || listing.image} alt={listing.title} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              <img src={galleryImages[0] || listing.image} alt={listingAlt(listing)} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             <div className="hidden md:block relative h-full overflow-hidden">
-              <img src={galleryImages[1] || galleryImages[0] || listing.image} alt={`${listing.title} View 2`} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
+              <img src={galleryImages[1] || galleryImages[0] || listing.image} loading="lazy" alt={galleryImages[1] ? `${listingAlt(listing)}, view 2` : ""} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
             </div>
             <div className="hidden md:block relative h-full overflow-hidden">
-              <img src={galleryImages[2] || galleryImages[0] || listing.image} alt={`${listing.title} View 3`} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
+              <img src={galleryImages[2] || galleryImages[0] || listing.image} loading="lazy" alt={galleryImages[2] ? `${listingAlt(listing)}, view 3` : ""} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
             </div>
             <div className="hidden md:block relative h-full overflow-hidden">
-              <img src={galleryImages[3] || galleryImages[0] || listing.image} alt={`${listing.title} View 4`} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
+              <img src={galleryImages[3] || galleryImages[0] || listing.image} loading="lazy" alt={galleryImages[3] ? `${listingAlt(listing)}, view 4` : ""} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
             </div>
             <div className="hidden md:block relative h-full overflow-hidden">
-              <img src={galleryImages[4] || galleryImages[0] || listing.image} alt={`${listing.title} View 5`} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
+              <img src={galleryImages[4] || galleryImages[0] || listing.image} loading="lazy" alt={galleryImages[4] ? `${listingAlt(listing)}, view 5` : ""} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-all duration-500" />
             </div>
 
             <button
@@ -377,6 +399,16 @@ export function PropertyDetailPage() {
                   )}
                 </div>
               </div>
+
+              {isLand && (
+                <p className="mb-10 text-neutral-600">
+                  Before you buy, read our{" "}
+                  <Link to="/guides/buying-a-plot-in-belgaum-checklist" className="underline underline-offset-4 font-semibold text-hive-ink">
+                    checklist for buying a plot in Belgaum
+                  </Link>
+                  .
+                </p>
+              )}
 
               {/* Comprehensive Details Grid */}
               <div className="mb-10 bg-[#FAFAFA] rounded-[24px] p-8 border border-neutral-200">

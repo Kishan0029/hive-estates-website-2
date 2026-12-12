@@ -20,7 +20,7 @@ export function PropertyCard({ listing, carousel = false }: PropertyCardProps) {
       >
         <div className="relative w-full aspect-[4/3] overflow-hidden">
           <img
-            alt={listing.title}
+            alt={`${listing.title} – ${listing.location}`}
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
             src={listing.image}

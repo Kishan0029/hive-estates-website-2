@@ -1,9 +1,12 @@
 import { useState, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ListingPageLayout, FilterGroup, FilterRadio } from "../components/ListingPageLayout";
 import { PropertyCard } from "../components/PropertyCard";
 import { useQuery } from "@tanstack/react-query";
 import { getPropertiesByCategory } from "../lib/api";
+import { Seo } from "../seo/Seo";
+import { PAGE_SEO } from "../seo/pages";
+import { breadcrumbs, listingList } from "../seo/schema";
 
 function parsePrice(priceStr: string) {
   const clean = priceStr.replace(/[^0-9.CrL]/g, "");
@@ -102,11 +105,45 @@ export function LandPage() {
   );
 
   return (
+    <>
+    <Seo
+      {...PAGE_SEO.land}
+      jsonLd={[breadcrumbs([["Home", "/"], ["Plots & Land", "/land"]]), ...(allLand.length ? [listingList(allLand)] : [])]}
+    />
     <ListingPageLayout
-      title="Land & Plots"
-      subtitle="Clear-title plots and agricultural land for your next big project."
+      title="Plots & Land for Sale in Belgaum"
+      subtitle="Residential NA plots and land in Belagavi, with layout plans and locations for every listing."
       sidebar={sidebar}
       onSearch={setSearch}
+      initialSearch={search}
+      footer={
+        <section className="mt-16 max-w-3xl text-neutral-600 leading-relaxed">
+          <h2 className="text-2xl font-bold text-hive-ink">Buying a residential plot in Belgaum</h2>
+          <p className="mt-3">
+            Before paying an advance for any plot, check the NA conversion order, which authority approved the layout,
+            the title and encumbrance certificate, and the site itself. Our{" "}
+            <Link to="/guides/buying-a-plot-in-belgaum-checklist" className="underline underline-offset-4 text-hive-ink font-semibold">
+              plot buying checklist
+            </Link>{" "}
+            walks through each step.
+          </p>
+          {allLand.length > 0 && (
+            <>
+              <h3 className="mt-8 text-lg font-bold text-hive-ink">Current plot locations</h3>
+              <ul className="mt-3 space-y-2">
+                {allLand.map((l) => (
+                  <li key={l.id}>
+                    <Link to={`/property/${l.slug || l.id}`} className="underline underline-offset-4 text-hive-ink">
+                      {l.title}
+                    </Link>{" "}
+                    – {l.location}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      }
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {isLoading ? (
@@ -127,5 +164,6 @@ export function LandPage() {
         )}
       </div>
     </ListingPageLayout>
+    </>
   );
 }

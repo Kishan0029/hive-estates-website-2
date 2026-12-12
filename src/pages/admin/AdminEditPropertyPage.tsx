@@ -339,7 +339,6 @@ export function AdminEditPropertyPage() {
                 <option value="draft">Draft (Hidden)</option>
                 <option value="active">Active (Public)</option>
                 <option value="sold">Sold</option>
-                <option value="rented">Rented</option>
               </select>
             </div>
             <div className="flex flex-col gap-3 pt-5">

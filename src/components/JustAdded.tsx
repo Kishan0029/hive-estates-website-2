@@ -32,6 +32,9 @@ export function JustAdded() {
   // Just show top 6 for "Just Added"
   const displayListings = justAddedListings.slice(0, 6);
 
+  // Don't send visitors to an empty category while only plots are listed.
+  const hasHomes = justAddedListings.some((l) => l.type === "Apartment" || l.type === "Bungalow");
+
   return (
     <section className="max-w-7xl mx-auto px-5 py-20 md:py-28">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -40,12 +43,12 @@ export function JustAdded() {
             Just Added
           </span>
           <h2 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tighter text-hive-ink leading-[1.05]">
-            Latest listings across Belagavi
+            Latest property listings in Belgaum
           </h2>
         </div>
         <div>
           <Link
-            to="/apartments"
+            to={hasHomes ? "/apartments" : "/land"}
             className="inline-flex items-center gap-2 shrink-0 rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold text-hive-ink hover:bg-hive-ink hover:text-white hover:border-hive-ink transition-colors"
           >
             Browse everything <ArrowUpRight />

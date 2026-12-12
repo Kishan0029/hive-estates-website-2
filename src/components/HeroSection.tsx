@@ -1,25 +1,8 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ModernSelect } from "./ModernSelect";
-
-const HouseIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={16}
-    height={16}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="lucide lucide-house text-neutral-900 shrink-0"
-  >
-    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-    <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-  </svg>
-);
+import heroImg from "../assets/hero.webp";
 
 const LandmarkIcon = () => (
   <svg
@@ -88,9 +71,15 @@ const POPULAR_AREAS = [
   "Nehru Nagar",
 ];
 
+// Localities that have live plot listings.
+const PLOT_AREAS = [
+  { label: "Sambra Road", search: "Sambra Road" },
+  { label: "Balekundri", search: "Balekundri" },
+  { label: "Rakaskop Road", search: "Rakaskop" },
+];
+
 export function HeroSection() {
   const navigate = useNavigate();
-  const [lookingFor, setLookingFor] = useState("Buy");
   const [propertyType, setPropertyType] = useState("Apartment");
   const [locality, setLocality] = useState("Tilakwadi");
   const [priceRange, setPriceRange] = useState("Any budget");
@@ -125,9 +114,10 @@ export function HeroSection() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0" style={{ transform: "none" }}>
           <img
-            alt="Premium home in Belagavi"
+            alt="Illustration of a planned residential layout with new homes at sunset"
             className="w-full h-full object-cover"
-            src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80"
+            fetchPriority="high"
+            src={heroImg}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
@@ -141,17 +131,16 @@ export function HeroSection() {
         {/* Headline */}
         <h1
           className="mt-16 text-white font-extrabold tracking-tighter leading-[1.02] text-4xl sm:text-5xl lg:text-[5.5rem] max-w-4xl"
-          aria-label="Find your perfect home in Belagavi."
           style={{ opacity: 1 }}
         >
           <span className="block overflow-hidden pb-[0.12em]">
             <span className="block" style={{ transform: "none" }}>
-              Find your perfect
+              Find your perfect{" "}
             </span>
           </span>
           <span className="block overflow-hidden pb-[0.12em]">
             <span className="block" style={{ transform: "none" }}>
-              home in Belagavi.
+              plot or home in Belgaum.
             </span>
           </span>
         </h1>
@@ -160,8 +149,8 @@ export function HeroSection() {
           className="mt-6 max-w-xl text-lg text-white/75 leading-relaxed"
           style={{ opacity: 1 }}
         >
-          Verified apartments, bungalows and plots — every listing checked by
-          our team, so you can transact with total confidence.
+          Verified plots, apartments and bungalows in Belagavi — every listing
+          checked by our team, so you can transact with total confidence.
         </p>
 
         {/* Popular area pills */}
@@ -169,25 +158,26 @@ export function HeroSection() {
           <span className="text-xs font-bold uppercase tracking-widest text-white mr-2 drop-shadow-md">
             Popular
           </span>
-          {POPULAR_AREAS.map((area) => (
-            <a
-              key={area}
-              href="#"
+          {PLOT_AREAS.map((area) => (
+            <Link
+              key={area.label}
+              to={`/land?search=${encodeURIComponent(area.search)}`}
               className="rounded-full border-2 border-white/60 bg-black/40 backdrop-blur-md px-4 py-1.5 text-sm font-semibold text-white shadow-lg hover:bg-white hover:text-hive-ink hover:border-white transition-all duration-300"
             >
-              {area}
-            </a>
+              {area.label}
+            </Link>
           ))}
         </div>
 
         {/* Category cards */}
         <div className="mt-10 flex flex-col sm:flex-row gap-5 max-w-2xl">
-          <a
-            href="#"
+          <Link
+            to="/apartments"
             className="group relative flex-1 min-h-[180px] rounded-[22px] overflow-hidden"
           >
             <img
               alt="Apartments & Bungalows"
+              loading="lazy"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
             />
@@ -214,13 +204,14 @@ export function HeroSection() {
               </span>
               <span className="text-xs text-white/75">Ready-to-move homes</span>
             </div>
-          </a>
-          <a
-            href="#"
+          </Link>
+          <Link
+            to="/land"
             className="group relative flex-1 min-h-[180px] rounded-[22px] overflow-hidden"
           >
             <img
               alt="Land & Plots"
+              loading="lazy"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
             />
@@ -251,29 +242,20 @@ export function HeroSection() {
               </span>
               <span className="text-xs text-white/75">Verified, clear-title</span>
             </div>
-          </a>
+          </Link>
         </div>
       </div>
 
       {/* Floating search form */}
       <div className="absolute left-1/2 -translate-x-1/2 -bottom-36 md:-bottom-16 z-20 w-[92%] max-w-5xl">
         <form onSubmit={handleSearch} className="bg-white rounded-[28px] p-3 md:p-4 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.35)] border border-neutral-100">
-          <div className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1fr_1fr_auto] gap-0 items-center">
-            <ModernSelect
-              label="Looking for"
-              defaultOption="Buy"
-              options={["Buy", "Rent"]}
-              icon={<HouseIcon />}
-              className="border-b md:border-b-0 border-r md:border-r"
-              value={lookingFor}
-              onChange={setLookingFor}
-            />
+          <div className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1fr_auto] gap-0 items-center">
             <ModernSelect
               label="Property type"
               defaultOption="Apartment"
               options={["Apartment", "Bungalow", "Land / Plot"]}
               icon={<LandmarkIcon />}
-              className="border-b md:border-b-0 md:border-r"
+              className="col-span-2 md:col-span-1 border-b md:border-b-0 md:border-r"
               value={propertyType}
               onChange={setPropertyType}
             />
