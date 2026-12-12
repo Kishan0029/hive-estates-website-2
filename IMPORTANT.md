@@ -27,14 +27,12 @@
 
 The Admin Panel is fully activated and integrated with Supabase Authentication.
 
-- **Admin Login Portal**: [`/admin/login`](http://localhost:5174/admin/login)
-- **Production URL**: `https://hiveestates2.gonextverse.in/admin/login`
-- **Administrator Email**: `hive@admin.com`
-- **Administrator Password**: `HiveAdmin@2026!`
+- **Admin Login Portal**: `/admin/login`
+- **Credentials**: never stored in this repository. Keep them in a password manager and manage users in the Supabase dashboard.
 
 ### Admin Panel Capabilities:
-- **Dashboard (`/admin`)**: Real-time KPI cards for active listings, drafts, sold/rented units, and customer inquiries.
-- **Properties Management (`/admin/properties`)**: Search, filter by status (active/draft/sold/rented), sort, edit, and delete properties.
+- **Dashboard (`/admin`)**: Real-time KPI cards for active listings, drafts, sold units, and customer inquiries.
+- **Properties Management (`/admin/properties`)**: Search, filter by status (active/draft/sold), sort, edit, and delete properties.
 - **Create Property (`/admin/properties/new`)**: Full-featured listing creator with automatic listing number generation (`#0105`, etc.), slug generation, coordinate inputs (latitude/longitude), address line, approved banks, amenities, specifications, and brochure uploads.
 - **Edit Property (`/admin/properties/:id/edit`)**: Modify any existing listing's price, title, description, location, coordinates, status, and media.
 - **Lead & Inquiry Management (`/admin/inquiries`)**: View all contact submissions, tour bookings, and "Request Call" leads with client phone numbers, messages, and linked property titles.
@@ -56,21 +54,22 @@ The Admin Panel is fully activated and integrated with Supabase Authentication.
 
 ---
 
-## 4. Environment & Integration Secrets
+## 4. Environment Variables
 
-| Service | Environment Variable | Target Identifier |
-| :--- | :--- | :--- |
-| **Supabase Project** | `VITE_SUPABASE_URL` | `https://idiouynuwnjbjnphcpmk.supabase.co` |
-| **Supabase Anon Key** | `VITE_SUPABASE_ANON_KEY` | Managed in `.env` |
-| **Cloudflare R2 Bucket** | `VITE_R2_PUBLIC_BASE_URL` | `https://pub-96252747112e4905b4af6c258d44b989.r2.dev` |
-| **Live Web Domain** | Cloudflare Proxied | `https://hiveestates2.gonextverse.in` |
+Values are set in `.env` locally and in the Vercel project settings. Do not commit them.
+
+| Service | Environment Variable |
+| :--- | :--- |
+| **Supabase Project** | `VITE_SUPABASE_URL` |
+| **Supabase Anon Key** | `VITE_SUPABASE_ANON_KEY` |
+| **Cloudflare R2 Bucket** | `VITE_R2_PUBLIC_BASE_URL` |
 
 ---
 
 ## 5. Automated Property Modification Workflow
 
 When updating or adding properties via the Admin Panel or automation:
-1. Navigate to [`/admin/login`](http://localhost:5174/admin/login) and log in with the administrator credentials above.
+1. Navigate to `/admin/login` and sign in with your administrator account.
 2. Go to **Properties** -> click **Edit** on the desired listing.
 3. Modify any required field:
    - **Basic Details**: Title, Price, Price on Request, City, Address Line, Approved Banks, Area SqFt.
