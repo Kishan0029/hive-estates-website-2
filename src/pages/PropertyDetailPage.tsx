@@ -98,9 +98,10 @@ export function PropertyDetailPage() {
     "Plot Area": raw.area_sqft ? `${raw.area_sqft} sq.ft` : (listing.specs[0] || "—"),
     "Dimensions": raw.dimensions || "—",
     "Layout Name": raw.layout_name || "—",
-    "Facing": raw.facing_direction ? `${raw.facing_direction} Facing` : (listing.specs[1] || "—"),
+    "Facing": raw.facing_direction
+      ? (raw.facing_direction.toLowerCase().includes("multiple") ? "Multiple Options" : `${raw.facing_direction} Facing`)
+      : "—",
     "NA Status": raw.na_status ? `${raw.na_status} Plot` : (listing.specs[2] || "—"),
-    "RERA Approved": raw.rera_approved ? "Yes" : "Under Process / No",
     "Electricity": raw.electricity ? "Available" : "Not Available",
     "Water Connection": raw.water_connection ? "Available" : "Not Available",
     "Drainage": raw.drainage ? "Available" : "Not Available",
@@ -462,6 +463,21 @@ export function PropertyDetailPage() {
                       </div>
                     </div>
                   </div>
+                </div>
+                <div className="mt-3 flex justify-end">
+                  <a
+                    href={
+                      raw.latitude && raw.longitude
+                        ? `https://www.google.com/maps?q=${raw.latitude},${raw.longitude}`
+                        : `https://maps.google.com/maps?q=${encodeURIComponent(listing.location + ", Belagavi")}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-hive-ink hover:underline"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    Open in Google Maps
+                  </a>
                 </div>
               </div>
 

@@ -23,7 +23,7 @@ export const formatINR = (n: number) => {
 };
 
 function resolveImageUrl(key: string): string {
-  if (!key) return "/land-placeholder-1.png";
+  if (!key) return "/og-image.jpg";
   if (key.startsWith("http") || key.startsWith("/")) return key;
   const baseUrl = import.meta.env.VITE_R2_PUBLIC_BASE_URL;
   return baseUrl ? `${baseUrl}/${key}` : key;
@@ -32,7 +32,7 @@ function resolveImageUrl(key: string): string {
 function mapDbToFrontendProperty(row: any): Listing {
   const imageRows = row.property_images?.sort((a: any, b: any) => a.sort_order - b.sort_order) || [];
   const imageUrls = imageRows.map((img: any) => resolveImageUrl(img.r2_key)).filter(Boolean);
-  const imageUrl = imageUrls.length > 0 ? imageUrls[0] : "/land-placeholder-1.png";
+  const imageUrl = imageUrls.length > 0 ? imageUrls[0] : "/og-image.jpg";
 
   const type = (row.property_type === "villa" ? "Bungalow" : row.property_type === "apartment" ? "Apartment" : row.property_type === "farmland" ? "Farm Land" : "Land") as any;
 
@@ -45,7 +45,7 @@ function mapDbToFrontendProperty(row: any): Listing {
   } else {
     if (row.area_sqft) specs.push(`${row.area_sqft} sq.ft`);
     else if (row.dimensions) specs.push(row.dimensions);
-    if (row.facing_direction) specs.push(`${row.facing_direction} Facing`);
+    if (row.facing_direction) specs.push(row.facing_direction.toLowerCase().includes("multiple") ? "Multiple Options" : `${row.facing_direction} Facing`);
     if (row.na_status) specs.push(`${row.na_status} Plot`);
   }
 
