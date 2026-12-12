@@ -439,30 +439,22 @@ export function PropertyDetailPage() {
                     </span>
                   )}
                 </p>
-                <div className="w-full h-[350px] rounded-[32px] bg-neutral-100 border border-neutral-200 overflow-hidden relative group">
+                <div className="w-full h-[380px] rounded-[32px] bg-neutral-100 border border-neutral-200 overflow-hidden relative shadow-sm">
                   <iframe
                     src={
                       raw.latitude && raw.longitude
-                        ? `https://maps.google.com/maps?q=${raw.latitude},${raw.longitude}&z=14&output=embed`
-                        : `https://maps.google.com/maps?q=${encodeURIComponent(listing.location + ", Belagavi")}&z=14&output=embed`
+                        ? `https://maps.google.com/maps?q=${raw.latitude},${raw.longitude}&z=15&output=embed`
+                        : `https://maps.google.com/maps?q=${encodeURIComponent(listing.location + ", Belagavi")}&z=15&output=embed`
                     }
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
                     allowFullScreen={true}
                     loading="lazy"
-                    className="absolute inset-0 grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 pointer-events-none"
-                    title="Approximate Location Map"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="w-full h-full"
+                    title="Property Location Map"
                   ></iframe>
-
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="relative flex items-center justify-center">
-                      <div className="absolute w-40 h-40 bg-hive-ink/10 rounded-full animate-ping" style={{ animationDuration: '3s' }}></div>
-                      <div className="w-32 h-32 bg-hive-ink/20 border-2 border-hive-ink/50 rounded-full backdrop-blur-[2px] flex items-center justify-center shadow-lg">
-                        <MapPin className="w-6 h-6 text-hive-ink opacity-70" />
-                      </div>
-                    </div>
-                  </div>
                 </div>
                 <div className="mt-3 flex justify-end">
                   <a
