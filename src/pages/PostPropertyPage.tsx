@@ -3,6 +3,7 @@ import { Building2, Home, Map as MapIcon, CheckCircle2, ChevronRight, MapPin, Fi
 import { Seo } from "../seo/Seo";
 import { PAGE_SEO } from "../seo/pages";
 import { breadcrumbs } from "../seo/schema";
+import { BUSINESS } from "../seo/site";
 
 const STEPS = ["Property Type", "Location", "Documents"];
 
@@ -256,7 +257,7 @@ Full Address: ${address}`);
                       Contact our team directly on WhatsApp to submit your documents and finalize your listing.
                     </p>
                     <a 
-                      href={`https://wa.me/919535745513?text=${whatsappMessage}`}
+                      href={`https://wa.me/${BUSINESS.phone.slice(1)}?text=${whatsappMessage}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-white text-neutral-900 font-bold px-8 py-4 rounded-full hover:scale-105 hover:shadow-xl transition-all duration-300 relative z-10"

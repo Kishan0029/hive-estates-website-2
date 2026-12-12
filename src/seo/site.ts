@@ -5,8 +5,8 @@ export const DEFAULT_OG_IMAGE = "/og-image.jpg";
 
 /** Confirmed by the business. Used on the site and in structured data. */
 export const BUSINESS = {
-  phone: "+919535745513",
-  phoneDisplay: "+91 95357 45513",
+  phone: "+916360119156",
+  phoneDisplay: "+91 63601 19156",
   street: "1st Main Road, Tilakwadi",
   city: "Belagavi",
   region: "Karnataka",

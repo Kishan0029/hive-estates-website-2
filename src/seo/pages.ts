@@ -3,6 +3,8 @@
  * One primary intent per URL; "Belgaum" leads because it is the spelling searchers use,
  * "Belagavi" (the official name) is carried alongside.
  */
+import { BUSINESS } from "./site";
+
 export const PAGE_SEO = {
   home: {
     path: "/",
@@ -32,7 +34,7 @@ export const PAGE_SEO = {
     path: "/contact",
     title: "Contact Hive Estates, Belgaum | Enquiries & Site Visits",
     description:
-      "Contact Hive Estates, 1st Main Road, Tilakwadi, Belgaum (Belagavi). Call +91 95357 45513 about plots, land and homes, or arrange a site visit.",
+      `Contact Hive Estates, ${BUSINESS.street}, Belgaum (Belagavi). Call ${BUSINESS.phoneDisplay} about plots, land and homes, or arrange a site visit.`,
   },
   postProperty: {
     path: "/post-property",

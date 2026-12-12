@@ -121,7 +121,7 @@ Published: plot-buying checklist; comparison of the three layout locations.
 
 ## 8. Business facts
 
-Confirmed and applied: office at 1st Main Road, Tilakwadi, Belagavi 590006; phone +91 95357 45513 (site, WhatsApp link, schema); sale only, no rentals.
+Confirmed and applied: office at 1st Main Road, Tilakwadi, Belagavi 590006; phone +91 63601 19156 (site, WhatsApp link, schema); sale only, no rentals.
 
 Still open:
 
