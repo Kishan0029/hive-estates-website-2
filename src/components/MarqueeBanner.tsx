@@ -11,7 +11,7 @@ const MARQUEE_ITEMS = [
 
 export function MarqueeBanner() {
   return (
-    <section className="border-y border-neutral-200 bg-[#FAFAFA] py-6 mt-48 md:mt-28 overflow-hidden">
+    <section className="border-y border-neutral-200 bg-[#FAFAFA] py-6 overflow-hidden">
       <div
         className="rfm-marquee-container hive-marquee-track"
         style={{ width: "100%" }}

@@ -8,6 +8,8 @@ interface ModernSelectProps {
   className?: string;
   value?: string;
   onChange?: (val: string) => void;
+  /** Open the menu above the field, for selects near the bottom of the screen. */
+  openUp?: boolean;
 }
 
 export function ModernSelect({
@@ -18,6 +20,7 @@ export function ModernSelect({
   className = "",
   value,
   onChange,
+  openUp = false,
 }: ModernSelectProps) {
   const [open, setOpen] = useState(false);
   const [internalSelected, setInternalSelected] = useState(defaultOption);
@@ -75,7 +78,7 @@ export function ModernSelect({
       </div>
 
       {open && (
-        <div className="absolute left-0 top-full mt-2 w-full min-w-[170px] rounded-2xl border border-neutral-200 bg-white shadow-2xl py-2 z-50 overflow-hidden">
+        <div className={`absolute left-0 ${openUp ? "bottom-full mb-2" : "top-full mt-2"} w-full min-w-[170px] rounded-2xl border border-neutral-200 bg-white shadow-2xl py-2 z-50 overflow-hidden`}>
           {options.map((opt) => (
             <div
               key={opt}

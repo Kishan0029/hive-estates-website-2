@@ -108,7 +108,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative w-full pt-32 md:pt-40 pb-56 md:pb-48 px-5 bg-hive-ink"
+      className="relative w-full min-h-svh flex flex-col pt-32 md:pt-28 pb-6 px-5 bg-hive-ink"
     >
       {/* Background image */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -125,12 +125,10 @@ export function HeroSection() {
       </div>
 
       {/* Hero content */}
-      <div className="relative z-10 max-w-6xl mx-auto">
-
-
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col justify-center">
         {/* Headline */}
         <h1
-          className="mt-16 text-white font-extrabold tracking-tighter leading-[1.02] text-4xl sm:text-5xl lg:text-[5.5rem] max-w-4xl"
+          className="mt-16 md:mt-0 text-white font-extrabold tracking-tighter leading-[1.02] text-4xl sm:text-5xl lg:text-[length:clamp(2.75rem,8vh,5.5rem)] max-w-5xl"
           style={{ opacity: 1 }}
         >
           <span className="block overflow-hidden pb-[0.12em]">
@@ -146,7 +144,7 @@ export function HeroSection() {
         </h1>
 
         <p
-          className="mt-6 max-w-xl text-lg text-white/75 leading-relaxed"
+          className="mt-6 md:mt-3 max-w-xl text-lg text-white/75 leading-relaxed"
           style={{ opacity: 1 }}
         >
           Verified plots, apartments and bungalows in Belagavi — every listing
@@ -154,7 +152,7 @@ export function HeroSection() {
         </p>
 
         {/* Popular area pills */}
-        <div className="mt-7 flex flex-wrap items-center gap-2.5">
+        <div className="mt-7 md:mt-4 flex flex-wrap items-center gap-2.5">
           <span className="text-xs font-bold uppercase tracking-widest text-white mr-2 drop-shadow-md">
             Popular
           </span>
@@ -170,10 +168,10 @@ export function HeroSection() {
         </div>
 
         {/* Category cards */}
-        <div className="mt-10 flex flex-col sm:flex-row gap-5 max-w-2xl">
+        <div className="mt-10 md:mt-5 flex flex-col sm:flex-row gap-5 max-w-2xl">
           <Link
             to="/apartments"
-            className="group relative flex-1 min-h-[180px] rounded-[22px] overflow-hidden"
+            className="group relative flex-1 min-h-[180px] md:min-h-[clamp(6.5rem,16vh,11.25rem)] rounded-[22px] overflow-hidden"
           >
             <img
               alt="Apartments & Bungalows"
@@ -207,7 +205,7 @@ export function HeroSection() {
           </Link>
           <Link
             to="/land"
-            className="group relative flex-1 min-h-[180px] rounded-[22px] overflow-hidden"
+            className="group relative flex-1 min-h-[180px] md:min-h-[clamp(6.5rem,16vh,11.25rem)] rounded-[22px] overflow-hidden"
           >
             <img
               alt="Land & Plots"
@@ -247,10 +245,11 @@ export function HeroSection() {
       </div>
 
       {/* Floating search form */}
-      <div className="absolute left-1/2 -translate-x-1/2 -bottom-36 md:-bottom-16 z-20 w-[92%] max-w-5xl">
+      <div className="relative z-20 w-full max-w-5xl mx-auto mt-8 md:mt-6">
         <form onSubmit={handleSearch} className="bg-white rounded-[28px] p-3 md:p-4 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.35)] border border-neutral-100">
           <div className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1fr_auto] gap-0 items-center">
             <ModernSelect
+              openUp
               label="Property type"
               defaultOption="Apartment"
               options={["Apartment", "Bungalow", "Land / Plot"]}
@@ -260,6 +259,7 @@ export function HeroSection() {
               onChange={setPropertyType}
             />
             <ModernSelect
+              openUp
               label="Locality"
               defaultOption="Tilakwadi"
               options={POPULAR_AREAS}
@@ -269,6 +269,7 @@ export function HeroSection() {
               onChange={setLocality}
             />
             <ModernSelect
+              openUp
               label="Price range"
               defaultOption="Any budget"
               options={["Any budget", "Under ₹50 L", "₹50 L – ₹1 Cr", "Above ₹1 Cr"]}
