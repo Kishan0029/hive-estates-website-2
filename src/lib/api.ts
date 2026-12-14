@@ -47,7 +47,7 @@ function mapDbToFrontendProperty(row: any): Listing {
     else if (row.area_sqft) specs.push(`${row.area_sqft} sq.ft`);
     else if (row.dimensions) specs.push(row.dimensions);
     if (row.facing_direction) specs.push(row.facing_direction.toLowerCase().includes("multiple") ? "Multiple Options" : `${row.facing_direction} Facing`);
-    if (row.na_status) specs.push(`${row.na_status} Plot`);
+    if (row.na_status) specs.push(row.na_status);
   }
 
   const location = row.address_line
@@ -281,6 +281,14 @@ function buildPropertyPayload(data: any) {
     bhk: data.bhk ? Number(data.bhk) : null,
     bathrooms: data.bathrooms ? Number(data.bathrooms) : null,
     parking: data.parking ? Number(data.parking) : null,
+    car_parking: data.car_parking !== null && data.car_parking !== undefined && data.car_parking !== "" ? Number(data.car_parking) : null,
+    bike_parking: data.bike_parking !== null && data.bike_parking !== undefined && data.bike_parking !== "" ? Number(data.bike_parking) : null,
+    floors: data.floors || null,
+    carpet_area_sqft: data.carpet_area_sqft ? Number(data.carpet_area_sqft) : null,
+    balconies: data.balconies !== null && data.balconies !== undefined && data.balconies !== "" ? Number(data.balconies) : null,
+    floor_number: data.floor_number || null,
+    building_type: data.building_type || null,
+    total_floors: data.total_floors ? Number(data.total_floors) : null,
     facing_direction: data.facing_direction || null,
     furnishing: data.furnishing || null,
     property_age: data.property_age || null,

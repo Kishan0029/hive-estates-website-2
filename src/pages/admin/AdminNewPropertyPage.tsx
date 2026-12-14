@@ -29,6 +29,14 @@ const schema = z.object({
   bhk: optionalNumber,
   bathrooms: optionalNumber,
   parking: optionalNumber,
+  car_parking: optionalNumber,
+  bike_parking: optionalNumber,
+  floors: z.string().optional().nullable(),
+  carpet_area_sqft: optionalNumber,
+  balconies: optionalNumber,
+  floor_number: z.string().optional().nullable(),
+  building_type: z.string().optional().nullable(),
+  total_floors: optionalNumber,
   facing_direction: z.string().optional().nullable(),
   furnishing: z.string().optional(),
   property_age: z.string().optional(),
@@ -268,12 +276,24 @@ export function AdminNewPropertyPage() {
                 </div>
               </>
             )}
-            {/* Home-specific */}
+            {/* Home-specific (Bungalow & Apartment) */}
             {(propertyType === "apartment" || propertyType === "villa") && (
               <>
                 <div><Label>BHK</Label><input type="number" {...register("bhk", { valueAsNumber: true })} className={inputCls} placeholder="3" /></div>
                 <div><Label>Bathrooms</Label><input type="number" {...register("bathrooms", { valueAsNumber: true })} className={inputCls} placeholder="3" /></div>
-                <div><Label>Parking</Label><input type="number" {...register("parking", { valueAsNumber: true })} className={inputCls} placeholder="1" /></div>
+                <div><Label>Carpet Area (SqFt)</Label><input type="number" {...register("carpet_area_sqft", { valueAsNumber: true })} className={inputCls} placeholder="1100" /></div>
+                <div><Label>Car Parking</Label><input type="number" {...register("car_parking", { valueAsNumber: true })} className={inputCls} placeholder="1" /></div>
+                <div><Label>Bike Parking</Label><input type="number" {...register("bike_parking", { valueAsNumber: true })} className={inputCls} placeholder="2" /></div>
+                <div>
+                  <Label>Floors</Label>
+                  <select {...register("floors")} className={inputCls}>
+                    <option value="">Select...</option>
+                    <option value="UG">UG</option>
+                    <option value="G">G</option>
+                    <option value="G+1">G+1</option>
+                    <option value="F1">F1</option>
+                  </select>
+                </div>
                 <div>
                   <Label>Furnishing</Label>
                   <select {...register("furnishing")} className={inputCls}>
@@ -293,6 +313,22 @@ export function AdminNewPropertyPage() {
                     <option value="10+ Years">10+ Years</option>
                   </select>
                 </div>
+              </>
+            )}
+            {/* Apartment-specific */}
+            {propertyType === "apartment" && (
+              <>
+                <div><Label>Balconies</Label><input type="number" {...register("balconies", { valueAsNumber: true })} className={inputCls} placeholder="2" /></div>
+                <div><Label>Floor Number</Label><input {...register("floor_number")} className={inputCls} placeholder="e.g. 3rd / G / UG" /></div>
+                <div>
+                  <Label>Standalone or Society</Label>
+                  <select {...register("building_type")} className={inputCls}>
+                    <option value="">Select...</option>
+                    <option value="Standalone">Standalone</option>
+                    <option value="Society">Society</option>
+                  </select>
+                </div>
+                <div><Label>Floors of Apartment</Label><input type="number" {...register("total_floors", { valueAsNumber: true })} className={inputCls} placeholder="e.g. 5" /></div>
               </>
             )}
             {/* Shared */}

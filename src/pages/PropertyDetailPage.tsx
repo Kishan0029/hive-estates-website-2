@@ -108,7 +108,7 @@ export function PropertyDetailPage() {
     "Facing": raw.facing_direction
       ? (raw.facing_direction.toLowerCase().includes("multiple") ? "Multiple Options" : `${raw.facing_direction} Facing`)
       : "—",
-    "NA Status": raw.na_status ? `${raw.na_status} Plot` : (listing.specs[2] || "—"),
+    "NA Status": raw.na_status || (listing.specs[2] || "—"),
     "Electricity": raw.electricity ? "Available" : "Not Available",
     "Water Pipeline": raw.water_connection ? "Available" : "Not Available",
     "Drainage": raw.drainage ? "Available" : "Not Available",
@@ -117,8 +117,17 @@ export function PropertyDetailPage() {
     "Property Type": listing.type,
     "Bedrooms": raw.bhk ? `${raw.bhk} BHK` : (listing.specs[0] || "—"),
     "Bathrooms": raw.bathrooms ? `${raw.bathrooms} Baths` : (listing.specs[1] || "—"),
-    "Area": raw.area_sqft ? `${raw.area_sqft} sq.ft` : (listing.specs.find((s: string) => s.includes("sq")) || "—"),
-    "Parking": raw.parking ? `${raw.parking} Spots` : "—",
+    "Sqft": raw.area_sqft ? `${raw.area_sqft} sq.ft` : (listing.specs.find((s: string) => s.includes("sq")) || "—"),
+    "Carpet Area": raw.carpet_area_sqft ? `${raw.carpet_area_sqft} sq.ft` : "—",
+    "Floors": raw.floors || "—",
+    "Car Parking": raw.car_parking != null ? `${raw.car_parking}` : (raw.parking ? `${raw.parking}` : "—"),
+    "Bike Parking": raw.bike_parking != null ? `${raw.bike_parking}` : "—",
+    ...(raw.property_type === "apartment" ? {
+      "Balconies": raw.balconies != null ? `${raw.balconies}` : "—",
+      "Floor Number": raw.floor_number || "—",
+      "Standalone / Society": raw.building_type || "—",
+      "Floors of Apartment": raw.total_floors != null ? `${raw.total_floors}` : "—",
+    } : {}),
     "Facing": raw.facing_direction ? `${raw.facing_direction} Facing` : "—",
     "Furnishing": raw.furnishing || "—",
     "Property Age": raw.property_age || "—",
@@ -379,7 +388,7 @@ export function PropertyDetailPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <FileText className="w-5 h-5 text-neutral-400" />
-                      <span>{raw.na_status ? `${raw.na_status} Plot` : (listing.specs[2] || "NA Plot")}</span>
+                      <span>{raw.na_status || (listing.specs[2] || "NA Approved")}</span>
                     </div>
                   </div>
                 )}
@@ -527,14 +536,14 @@ export function PropertyDetailPage() {
               {isLand && (
                 <Link
                   to="/guides/buying-a-plot-in-belgaum-checklist"
-                  className="group block rounded-[24px] border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-amber-50/40 p-6 shadow-sm hover:shadow-md hover:border-amber-300 transition-all"
+                  className="group block rounded-[28px] bg-[#FAFAFA] border border-neutral-200 p-6 shadow-sm hover:border-hive-ink hover:bg-white transition-all"
                 >
                   <div className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-10 h-10 rounded-xl bg-hive-ink text-white flex items-center justify-center shrink-0 mt-0.5">
                       <FileText className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full mb-2">
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-hive-ink bg-neutral-200/80 px-2.5 py-0.5 rounded-full mb-2">
                         Buyer&apos;s Guide
                       </span>
                       <h4 className="font-bold text-hive-ink text-base leading-snug group-hover:underline">
