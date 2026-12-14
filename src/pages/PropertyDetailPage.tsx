@@ -379,27 +379,27 @@ export function PropertyDetailPage() {
                 )}
               </div>
 
-              {/* Description */}
-              <div className="mb-10">
-                <h2 className="text-2xl font-bold text-hive-ink mb-4">About this {isLand ? "plot" : "property"}</h2>
-                <div className="text-neutral-600 leading-relaxed space-y-4 text-lg">
-                  {listing.description ? (
-                    <p className="whitespace-pre-line">{listing.description}</p>
-                  ) : (
-                    <>
-                      <p>
-                        Discover the perfect opportunity in {listing.location} with this exceptional {isLand ? "piece of land" : "property"}.
-                        Located in a highly sought-after neighborhood, it offers great connectivity to major landmarks while providing a peaceful environment.
-                      </p>
-                      <p>
-                        {isLand
-                          ? "Ideal for building your dream home or a lucrative investment project. The plot boasts clear titles and is situated in a rapidly developing zone."
-                          : "Featuring modern architecture, ample natural light, and premium fittings. This home is designed for comfort and luxury, making it perfect for families looking for a superior lifestyle."}
-                      </p>
-                    </>
-                  )}
+              {/* Description (shown for homes only; removed for plot/land listings) */}
+              {!isLand && (
+                <div className="mb-10">
+                  <h2 className="text-2xl font-bold text-hive-ink mb-4">About this property</h2>
+                  <div className="text-neutral-600 leading-relaxed space-y-4 text-lg">
+                    {listing.description ? (
+                      <p className="whitespace-pre-line">{listing.description}</p>
+                    ) : (
+                      <>
+                        <p>
+                          Discover the perfect opportunity in {listing.location} with this exceptional property.
+                          Located in a highly sought-after neighborhood, it offers great connectivity to major landmarks while providing a peaceful environment.
+                        </p>
+                        <p>
+                          Featuring modern architecture, ample natural light, and premium fittings. This home is designed for comfort and luxury, making it perfect for families looking for a superior lifestyle.
+                        </p>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {isLand && (
                 <p className="mb-10 text-neutral-600">

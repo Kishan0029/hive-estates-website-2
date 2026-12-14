@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ModernSelect } from "./ModernSelect";
-import heroImg from "../assets/hero-hive-arch.webp";
+import heroImg from "../assets/hero.webp";
 
 const LandmarkIcon = () => (
   <svg
@@ -111,16 +111,16 @@ export function HeroSection() {
       className="relative w-full min-h-svh flex flex-col pt-32 md:pt-28 pb-6 px-5 bg-hive-ink"
     >
       {/* Background image */}
-      <div className="absolute inset-0 z-0 overflow-hidden bg-hive-ink">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[58%]" style={{ transform: "none" }}>
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0" style={{ transform: "none" }}>
           <img
-            alt="Hive Estates entrance arch and residential layout"
-            className="w-full h-full object-cover object-left"
+            alt="Illustration of a planned residential layout with new homes at sunset"
+            className="w-full h-full object-cover"
             fetchPriority="high"
             src={heroImg}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-hive-ink via-hive-ink/60 md:via-hive-ink/35 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
         </div>
       </div>
 
