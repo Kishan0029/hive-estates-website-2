@@ -45,8 +45,13 @@ export function PropertyDetailPage() {
 
   const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!leadName.trim() || !leadPhone.trim()) {
+    const cleanedPhone = leadPhone.replace(/\D/g, "");
+    if (!leadName.trim() || !cleanedPhone) {
       setLeadError("Please provide your name and phone number.");
+      return;
+    }
+    if (!/^\d{10}$/.test(cleanedPhone)) {
+      setLeadError("Please enter a valid 10-digit mobile number.");
       return;
     }
     setSubmittingLead(true);
@@ -219,10 +224,13 @@ export function PropertyDetailPage() {
                   <label className="block text-[11px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">Phone Number *</label>
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
                     required
                     value={leadPhone}
-                    onChange={(e) => setLeadPhone(e.target.value)}
-                    placeholder="Your mobile number"
+                    onChange={(e) => setLeadPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                    placeholder="10-digit mobile number"
                     className="w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm font-medium outline-none focus:border-hive-ink focus:bg-white transition"
                   />
                 </div>

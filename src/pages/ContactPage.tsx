@@ -19,8 +19,13 @@ export function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!firstName.trim() || !phone.trim() || !message.trim()) {
+    const cleanedPhone = phone.replace(/\D/g, "");
+    if (!firstName.trim() || !cleanedPhone || !message.trim()) {
       setError("Please fill in your name, phone number, and message.");
+      return;
+    }
+    if (!/^\d{10}$/.test(cleanedPhone)) {
+      setError("Please enter a valid 10-digit mobile number.");
       return;
     }
 
@@ -136,11 +141,14 @@ export function ContactPage() {
                   <label className="text-sm font-semibold text-neutral-700">Phone Number <span className="text-red-500">*</span></label>
                   <input 
                     type="tel" 
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
                     required
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                     className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-hive-ink focus:ring-1 focus:ring-hive-ink transition-colors" 
-                    placeholder="Your mobile number" 
+                    placeholder="10-digit mobile number" 
                   />
                 </div>
 
