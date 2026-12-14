@@ -35,15 +35,15 @@ export function PropertyCard({ listing, carousel = false }: PropertyCardProps) {
           </span>
         </div>
         <div className="p-6 flex flex-col gap-2 flex-grow">
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-2xl font-extrabold tracking-tight text-hive-ink">
+          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-hive-ink leading-snug">
+            {listing.title}
+          </h3>
+          <p className="text-sm font-medium text-neutral-500">{listing.location}</p>
+          <div className="mt-1 flex items-baseline justify-between gap-3">
+            <span className="text-sm font-semibold text-neutral-700">
               {listing.price}
             </span>
           </div>
-          <h3 className="text-base font-semibold text-neutral-800 leading-snug">
-            {listing.title}
-          </h3>
-          <p className="text-sm text-neutral-500">{listing.location}</p>
           <div className="mt-3 pt-4 border-t border-neutral-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-600">
             {listing.specs.map((spec) => (
               <span key={spec} className="font-medium">
