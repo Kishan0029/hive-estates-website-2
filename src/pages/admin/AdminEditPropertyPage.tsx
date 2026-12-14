@@ -307,13 +307,12 @@ export function AdminEditPropertyPage() {
                 <div><Label>Car Parking</Label><input type="number" {...register("car_parking", { valueAsNumber: true })} className={inputCls} /></div>
                 <div><Label>Bike Parking</Label><input type="number" {...register("bike_parking", { valueAsNumber: true })} className={inputCls} /></div>
                 <div>
-                  <Label>Floors</Label>
+                  <Label>Floor</Label>
                   <select {...register("floors")} className={inputCls}>
                     <option value="">Select...</option>
-                    <option value="UG">UG</option>
-                    <option value="G">G</option>
-                    <option value="G+1">G+1</option>
-                    <option value="F1">F1</option>
+                    {["UG", "G", "G+1", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"].map((f) => (
+                      <option key={f} value={f}>{f}</option>
+                    ))}
                   </select>
                 </div>
                 <div>

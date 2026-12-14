@@ -119,7 +119,7 @@ export function PropertyDetailPage() {
     "Bathrooms": raw.bathrooms ? `${raw.bathrooms} Baths` : (listing.specs[1] || "—"),
     "Sqft": raw.area_sqft ? `${raw.area_sqft} sq.ft` : (listing.specs.find((s: string) => s.includes("sq")) || "—"),
     "Carpet Area": raw.carpet_area_sqft ? `${raw.carpet_area_sqft} sq.ft` : "—",
-    "Floors": raw.floors || "—",
+    "Floor": raw.floors || "—",
     "Car Parking": raw.car_parking != null ? `${raw.car_parking}` : (raw.parking ? `${raw.parking}` : "—"),
     "Bike Parking": raw.bike_parking != null ? `${raw.bike_parking}` : "—",
     ...(raw.property_type === "apartment" ? {
