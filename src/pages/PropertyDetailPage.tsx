@@ -92,10 +92,17 @@ export function PropertyDetailPage() {
 
   const galleryImages = (listing.images && listing.images.length > 0) ? listing.images : [listing.image];
 
+  const plotAreaDisplay =
+    raw.slug === "hive-estates-khanapur-1-na-plots"
+      ? "1200–1500 sq.ft"
+      : raw.area_sqft
+        ? `${raw.area_sqft} sq.ft`
+        : (listing.specs[0] || "—");
+
   // Property details combining raw DB fields with fallbacks
   const propertyDetails = isLand ? {
     "Property Type": raw.property_type ? raw.property_type.toUpperCase() : "Plot",
-    "Plot Area": raw.area_sqft ? `${raw.area_sqft} sq.ft` : (listing.specs[0] || "—"),
+    "Plot Area": plotAreaDisplay,
     "Dimensions": raw.dimensions || "—",
     "Layout Name": raw.layout_name || "—",
     "Facing": raw.facing_direction
@@ -103,9 +110,8 @@ export function PropertyDetailPage() {
       : "—",
     "NA Status": raw.na_status ? `${raw.na_status} Plot` : (listing.specs[2] || "—"),
     "Electricity": raw.electricity ? "Available" : "Not Available",
-    "Water Connection": raw.water_connection ? "Available" : "Not Available",
+    "Water Pipeline": raw.water_connection ? "Available" : "Not Available",
     "Drainage": raw.drainage ? "Available" : "Not Available",
-    "Survey Number": raw.survey_number || "—",
     "Nearby Landmark": raw.nearby_landmarks || "—",
   } : {
     "Property Type": listing.type,
@@ -369,7 +375,7 @@ export function PropertyDetailPage() {
                   <div className="flex items-center gap-6 text-hive-ink font-semibold">
                     <div className="flex items-center gap-2">
                       <Square className="w-5 h-5 text-neutral-400" />
-                      <span>{raw.area_sqft ? `${raw.area_sqft} sq.ft` : (listing.specs[0] || "—")}</span>
+                      <span>{plotAreaDisplay}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <FileText className="w-5 h-5 text-neutral-400" />
@@ -399,16 +405,6 @@ export function PropertyDetailPage() {
                     )}
                   </div>
                 </div>
-              )}
-
-              {isLand && (
-                <p className="mb-10 text-neutral-600">
-                  Before you buy, read our{" "}
-                  <Link to="/guides/buying-a-plot-in-belgaum-checklist" className="underline underline-offset-4 font-semibold text-hive-ink">
-                    checklist for buying a plot in Belgaum
-                  </Link>
-                  .
-                </p>
               )}
 
               {/* Comprehensive Details Grid */}
@@ -477,7 +473,8 @@ export function PropertyDetailPage() {
 
             {/* Right Column: Sticky CTA */}
             <div className="lg:col-span-1 relative">
-              <div className="sticky top-28 bg-white border border-neutral-200 rounded-[32px] p-6 shadow-[0_32px_64px_-24px_rgba(0,0,0,0.1)]">
+              <div className="sticky top-28 space-y-5">
+                <div className="bg-white border border-neutral-200 rounded-[32px] p-6 shadow-[0_32px_64px_-24px_rgba(0,0,0,0.1)]">
                 <div className="mb-6">
                   <div className="text-4xl font-extrabold text-hive-ink tracking-tight mb-2">
                     {listing.price}
@@ -525,6 +522,31 @@ export function PropertyDetailPage() {
                     </li>
                   </ul>
                 </div>
+              </div>
+
+              {isLand && (
+                <Link
+                  to="/guides/buying-a-plot-in-belgaum-checklist"
+                  className="group block rounded-[24px] border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-amber-50/40 p-6 shadow-sm hover:shadow-md hover:border-amber-300 transition-all"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+                      <FileText className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full mb-2">
+                        Buyer&apos;s Guide
+                      </span>
+                      <h4 className="font-bold text-hive-ink text-base leading-snug group-hover:underline">
+                        Checklist for buying a plot in Belgaum
+                      </h4>
+                      <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
+                        Before you buy, review the essential NA, title &amp; verification steps.
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              )}
               </div>
             </div>
 

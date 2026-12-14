@@ -43,7 +43,8 @@ function mapDbToFrontendProperty(row: any): Listing {
     if (row.area_sqft) specs.push(`${row.area_sqft} sq.ft`);
     else if (row.dimensions) specs.push(row.dimensions);
   } else {
-    if (row.area_sqft) specs.push(`${row.area_sqft} sq.ft`);
+    if (row.slug === "hive-estates-khanapur-1-na-plots") specs.push("1200–1500 sq.ft");
+    else if (row.area_sqft) specs.push(`${row.area_sqft} sq.ft`);
     else if (row.dimensions) specs.push(row.dimensions);
     if (row.facing_direction) specs.push(row.facing_direction.toLowerCase().includes("multiple") ? "Multiple Options" : `${row.facing_direction} Facing`);
     if (row.na_status) specs.push(`${row.na_status} Plot`);
