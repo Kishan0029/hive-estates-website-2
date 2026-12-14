@@ -143,14 +143,6 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <p
-          className="mt-6 md:mt-3 max-w-xl text-lg text-white/75 leading-relaxed"
-          style={{ opacity: 1 }}
-        >
-          Verified plots, apartments and bungalows in Belagavi — every listing
-          checked by our team, so you can transact with total confidence.
-        </p>
-
         {/* Popular area pills */}
         <div className="mt-7 md:mt-4 flex flex-wrap items-center gap-2.5">
           <span className="text-xs font-bold uppercase tracking-widest text-white mr-2 drop-shadow-md">

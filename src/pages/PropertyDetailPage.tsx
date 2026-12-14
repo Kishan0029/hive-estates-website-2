@@ -8,6 +8,7 @@ import { PropertyCard } from "../components/PropertyCard";
 import { Seo } from "../seo/Seo";
 import { listingAlt, propertyDescription, propertyTitle } from "../seo/property";
 import { breadcrumbs, organization, realEstateListing } from "../seo/schema";
+import { BUSINESS } from "../seo/site";
 
 export function PropertyDetailPage() {
   const { slug } = useParams();
@@ -59,7 +60,7 @@ export function PropertyDetailPage() {
     try {
       await createPublicInquiry({
         name: leadName.trim(),
-        phone: leadPhone.trim(),
+        phone: cleanedPhone,
         message: `[${inquiryType === 'tour' ? 'Schedule Tour' : 'Request Call'}] ${leadNote.trim()}`,
         property_id: listing?.id,
       });
@@ -184,19 +185,28 @@ export function PropertyDetailPage() {
                 <p className="text-neutral-600 text-sm mb-6">
                   Our property specialist for <strong>{listing.title}</strong> will call you back shortly.
                 </p>
-                <button
-                  onClick={() => setInquiryType(null)}
-                  className="w-full bg-neutral-900 text-white font-bold py-3.5 rounded-full hover:bg-neutral-800 transition"
-                >
-                  Close
-                </button>
+                <div className="space-y-3">
+                  <a
+                    href={`tel:${BUSINESS.phone}`}
+                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-full transition flex items-center justify-center gap-2 shadow-md"
+                  >
+                    <Phone className="w-4 h-4" />
+                    Call Directly
+                  </a>
+                  <button
+                    onClick={() => setInquiryType(null)}
+                    className="w-full bg-neutral-900 text-white font-bold py-3.5 rounded-full hover:bg-neutral-800 transition cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleLeadSubmit} className="space-y-4">
                 <div className="mb-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neutral-100 text-neutral-700 mb-2">
                     {inquiryType === "tour" ? <Calendar className="w-3.5 h-3.5" /> : <Phone className="w-3.5 h-3.5" />}
-                    {inquiryType === "tour" ? "Schedule a Tour" : "Request a Callback"}
+                    {inquiryType === "tour" ? "Schedule a Tour" : "Request Call"}
                   </span>
                   <h3 className="text-xl font-extrabold text-hive-ink line-clamp-1">{listing.title}</h3>
                   <p className="text-xs text-neutral-500 mt-0.5">Direct verified owner/agent connection. Zero spam.</p>
@@ -245,14 +255,23 @@ export function PropertyDetailPage() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={submittingLead}
-                  className="w-full bg-hive-ink hover:bg-neutral-800 disabled:opacity-50 text-white font-bold py-3.5 rounded-full transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer mt-2"
-                >
-                  {submittingLead && <Loader2 className="w-4 h-4 animate-spin" />}
-                  {submittingLead ? "Submitting..." : inquiryType === "tour" ? "Confirm Tour Request" : "Request Call Now"}
-                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <button
+                    type="submit"
+                    disabled={submittingLead}
+                    className="w-full bg-hive-ink hover:bg-neutral-800 disabled:opacity-50 text-white font-bold py-3.5 px-4 rounded-full transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer text-sm"
+                  >
+                    {submittingLead && <Loader2 className="w-4 h-4 animate-spin" />}
+                    {submittingLead ? "Submitting..." : inquiryType === "tour" ? "Confirm Tour" : "Request Callback"}
+                  </button>
+                  <a
+                    href={`tel:${BUSINESS.phone}`}
+                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-4 rounded-full transition-all flex items-center justify-center gap-2 shadow-md text-sm"
+                  >
+                    <Phone className="w-4 h-4" />
+                    Call Directly
+                  </a>
+                </div>
               </form>
             )}
           </div>
