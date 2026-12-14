@@ -38,7 +38,7 @@ export function AboutPage() {
             Built on Trust. Made for Belgaum.
           </h1>
           <p className="mt-6 text-lg text-neutral-500 leading-relaxed">
-            One-stop real estate solution for Belagavi. We are dedicated to helping you find your dream home or perfect investment with local expertise and standard of service.
+            Your one-stop solution for real estate to help you find your dream home or the perfect investment.
           </p>
         </div>
 
@@ -70,10 +70,7 @@ export function AboutPage() {
             </h2>
             <div className="space-y-4 text-neutral-500 leading-relaxed text-lg">
               <p>
-                Founded with a vision to bring professionalism and trust to the Belagavi real estate market, Hive Estates has quickly become the region's most trusted property partner.
-              </p>
-              <p>
-                We noticed that buyers often struggled with unverified listings, hidden costs, and complex legalities. We set out to change that. By curating only the best properties and offering end-to-end guidance, we've helped hundreds of families find their perfect space.
+                We noticed that buyers often struggled with unverified listings, hidden costs, and complex legalities. We set out to change that by curating only the best properties and offering end-to-end guidance.
               </p>
             </div>
           </div>
