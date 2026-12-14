@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ModernSelect } from "./ModernSelect";
-import heroImg from "../assets/hero-belagavi.jpg";
+import heroImg from "../assets/hero-belagavi.webp";
 
 const LandmarkIcon = () => (
   <svg
