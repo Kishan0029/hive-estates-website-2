@@ -25,16 +25,18 @@ export function PropertyCard({ listing, carousel = false }: PropertyCardProps) {
             className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
             src={listing.image}
           />
-          {listing.verified && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur px-3 py-1.5 text-xs font-bold text-hive-green shadow-sm ring-1 ring-black/5 absolute top-4 left-4">
-              Hive Verified
-            </span>
-          )}
-          <span className="absolute top-4 right-4 rounded-full bg-neutral-900/70 backdrop-blur text-white text-[11px] font-semibold px-3 py-1.5">
-            {listing.type}
-          </span>
         </div>
         <div className="p-6 flex flex-col gap-2 flex-grow">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            {listing.verified && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-hive-green/10 px-3 py-1 text-xs font-bold text-hive-green ring-1 ring-hive-green/20">
+                Hive Verified
+              </span>
+            )}
+            <span className="inline-flex items-center rounded-full bg-neutral-900 text-white text-[11px] font-semibold px-3 py-1">
+              {listing.type}
+            </span>
+          </div>
           <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-hive-ink leading-snug">
             {listing.title}
           </h3>
