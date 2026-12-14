@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ModernSelect } from "./ModernSelect";
-import heroImg from "../assets/hero-belagavi.webp";
+import heroImg from "../assets/hero-hive-arch.webp";
 
 const LandmarkIcon = () => (
   <svg
@@ -114,7 +114,7 @@ export function HeroSection() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0" style={{ transform: "none" }}>
           <img
-            alt="Panoramic view of residential layouts and hills in Belagavi"
+            alt="Hive Estates entrance arch and residential layout"
             className="w-full h-full object-cover"
             fetchPriority="high"
             src={heroImg}
