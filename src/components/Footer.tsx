@@ -144,7 +144,7 @@ export function Footer() {
         <div className="border-t border-neutral-200/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-neutral-500">
           <p>© 2026 Hive Estates. All rights reserved.</p>
           <p className="flex items-center gap-2">
-            Made in Belagavi ·{" "}
+            Made in Belagavi for Belagavi ·{" "}
             <span className="text-neutral-900 font-bold">Trust, verified.</span>
           </p>
         </div>

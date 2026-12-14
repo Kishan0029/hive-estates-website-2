@@ -34,14 +34,11 @@ export function AboutPage() {
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-neutral-900 mb-4">
-            About Hive Estates
-          </span>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tighter text-hive-ink leading-[1.05]">
             Built on Trust. Made for Belgaum.
           </h1>
           <p className="mt-6 text-lg text-neutral-500 leading-relaxed">
-            We are a transparent, trusted, and one-stop real estate solution for Belgaum. We are dedicated to helping you find your dream home or perfect investment with local expertise and a global standard of service.
+            One-stop real estate solution for Belagavi. We are dedicated to helping you find your dream home or perfect investment with local expertise and standard of service.
           </p>
         </div>
 

@@ -112,7 +112,7 @@ export function WhyHive() {
             Built on Trust. Made for Belgaum.
           </h2>
           <p className="mt-4 text-lg text-neutral-500 leading-relaxed">
-            We are a transparent, trusted, and one-stop real estate solution for Belgaum.
+            One-stop real estate solution for Belagavi.
           </p>
         </div>
       </div>
