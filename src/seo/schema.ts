@@ -14,7 +14,7 @@ export const organization = () => ({
   "@id": ORG_ID,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
-  logo: absoluteUrl("/HIVE.png"),
+  logo: absoluteUrl("/favicon-192x192.png"),
   image: absoluteUrl("/og-image.jpg"),
   telephone: BUSINESS.phone,
   address: {

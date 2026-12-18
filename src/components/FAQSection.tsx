@@ -6,12 +6,12 @@ const FAQS = [
     a: "Every Hive Verified listing has been physically checked by our team — ownership documents, title clarity, and on-ground details are confirmed before it goes live. The badge is our promise that what you see is real.",
   },
   {
-    q: "How do I contact a property owner or agent?",
-    a: 'Open any listing and tap "Contact". You can reach the verified owner or agent directly — there are no middlemen inserted between you and the seller.',
+    q: "How do I enquire about a property?",
+    a: 'Open any listing and tap "Request Call" or "Schedule Tour". Our Hive Estates team will connect with you directly to arrange site visits and legal verification.',
   },
   {
     q: "Is there any fee to browse listings?",
-    a: "No. Browsing, searching, and shortlisting properties on Hive Estates is completely free for buyers. You only ever deal directly with the seller.",
+    a: "No. Browsing, searching, and shortlisting properties on Hive Estates is completely free for buyers.",
   },
   {
     q: "How do I post my own property?",

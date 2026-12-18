@@ -14,6 +14,7 @@ import { PageTransition } from "./components/PageTransition";
 import { GuidePage, GuidesPage } from "./pages/GuidePages";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { Seo } from "./seo/Seo";
+import { reapplyGoogleTranslate } from "./lib/translate";
 
 // Admin pages are loaded on demand so buyers never download the admin bundle.
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
@@ -28,6 +29,12 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    const t1 = window.setTimeout(reapplyGoogleTranslate, 150);
+    const t2 = window.setTimeout(reapplyGoogleTranslate, 800);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
   }, [pathname]);
   return null;
 }

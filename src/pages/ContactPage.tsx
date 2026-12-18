@@ -20,8 +20,8 @@ export function ContactPage() {
     e.preventDefault();
     setError(null);
     const cleanedPhone = phone.replace(/\D/g, "");
-    if (!firstName.trim() || !cleanedPhone || !message.trim()) {
-      setError("Please fill in your name, phone number, and message.");
+    if (!firstName.trim() || !cleanedPhone) {
+      setError("Please fill in your name and phone number.");
       return;
     }
     if (!/^\d{10}$/.test(cleanedPhone)) {
@@ -153,14 +153,13 @@ export function ContactPage() {
                 </div>
 
                 <div className="space-y-2 min-w-0">
-                  <label className="text-sm font-semibold text-neutral-700">Message <span className="text-red-500">*</span></label>
+                  <label className="text-sm font-semibold text-neutral-700">Message</label>
                   <textarea 
                     rows={4} 
-                    required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-hive-ink focus:ring-1 focus:ring-hive-ink transition-colors resize-none" 
-                    placeholder="How can we help you?"
+                    placeholder="How can we help you? (optional)"
                   />
                 </div>
 

@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams, Link } from "react-router-dom";
 import { MapPin, Grid, Phone, Share2, BedDouble, Bath, Square, ShieldCheck, FileText, Check, X, Calendar, Loader2, CheckCircle2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getPublicPropertyBySlug, getPropertiesByCategory, createPublicInquiry } from "../lib/api";
+import { reapplyGoogleTranslate } from "../lib/translate";
 import { PropertyCard } from "../components/PropertyCard";
 import { Seo } from "../seo/Seo";
 import { listingAlt, propertyDescription, propertyTitle } from "../seo/property";
@@ -71,6 +72,13 @@ export function PropertyDetailPage() {
       setSubmittingLead(false);
     }
   };
+
+  useEffect(() => {
+    if (listing?.id) {
+      const t = window.setTimeout(reapplyGoogleTranslate, 100);
+      return () => window.clearTimeout(t);
+    }
+  }, [listing?.id]);
 
   if (isLoading) {
     return (

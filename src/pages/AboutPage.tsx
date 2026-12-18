@@ -70,10 +70,10 @@ export function AboutPage() {
             </h2>
             <div className="space-y-4 text-neutral-500 leading-relaxed text-lg">
               <p>
-                Founded with a vision to bring professionalism and trust to the Belagavi real estate market, Hive Estates has quickly become the region's most trusted property partner.
+                Founded with a vision to bring professionalism and trust to the Belagavi real estate market, Hive Estates is dedicated to making property discovery clear, honest, and stress-free.
               </p>
               <p>
-                We noticed that buyers often struggled with unverified listings, hidden costs, and complex legalities. We set out to change that. By curating only the best properties and offering end-to-end guidance, we've helped hundreds of families find their perfect space.
+                We noticed that buyers often struggled with unverified listings, hidden costs, and complex legalities. We set out to change that by curating verified properties and offering end-to-end guidance from site visit to registration.
               </p>
             </div>
           </div>
@@ -83,20 +83,20 @@ export function AboutPage() {
              </div>
              <div className="grid grid-cols-2 gap-8 relative z-10">
                 <div>
-                  <div className="text-4xl font-extrabold text-hive-ink mb-2">200+</div>
-                  <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">Happy Families</div>
-                </div>
-                <div>
-                  <div className="text-4xl font-extrabold text-hive-ink mb-2">50+</div>
-                  <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">Exclusive Projects</div>
-                </div>
-                <div>
                   <div className="text-4xl font-extrabold text-hive-ink mb-2">100%</div>
                   <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">Verified Listings</div>
                 </div>
                 <div>
-                  <div className="text-4xl font-extrabold text-hive-ink mb-2">5+</div>
-                  <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">Years Experience</div>
+                  <div className="text-4xl font-extrabold text-hive-ink mb-2">0%</div>
+                  <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">Hidden Charges</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-extrabold text-hive-ink mb-2">End-to-End</div>
+                  <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">Site &amp; Legal Support</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-extrabold text-hive-ink mb-2">Belagavi</div>
+                  <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">Local Market Focus</div>
                 </div>
              </div>
           </div>

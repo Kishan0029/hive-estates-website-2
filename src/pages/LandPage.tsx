@@ -29,7 +29,6 @@ export function LandPage() {
   const [search, setSearch] = useState(searchParams.get("search") || "");
   const [propertyType, setPropertyType] = useState("All");
   const [naStatus, setNaStatus] = useState("Any");
-  const [ownership, setOwnership] = useState("Any");
   const [budget, setBudget] = useState(searchParams.get("budget") || "Any");
 
   const { data: allLand = [], isLoading } = useQuery({
@@ -61,14 +60,6 @@ export function LandPage() {
         if (naStatus === "Non-NA" && isNA) return false;
       }
       
-      // Ownership
-      if (ownership !== "Any") {
-        const term = ownership.toLowerCase();
-        let hasTerm = listing.specs.some(s => s.toLowerCase().includes(term)) || listing.title.toLowerCase().includes(term);
-        if (term === 'agricultural' && listing.title.toLowerCase().includes('farm')) hasTerm = true;
-        if (!hasTerm) return false;
-      }
-      
       // Budget
       if (budget !== "Any") {
         const price = parsePrice(listing.price);
@@ -77,7 +68,7 @@ export function LandPage() {
       
       return true;
     });
-  }, [search, propertyType, naStatus, ownership, budget, allLand]);
+  }, [search, propertyType, naStatus, budget, allLand]);
 
   const sidebar = (
     <>
@@ -89,11 +80,6 @@ export function LandPage() {
       <FilterGroup title="NA Status">
         {["Any", "NA", "Non-NA"].map((na) => (
           <FilterRadio key={na} label={na} name="naStatus" value={na} checked={naStatus === na} onChange={setNaStatus} />
-        ))}
-      </FilterGroup>
-      <FilterGroup title="Ownership">
-        {["Any", "Agricultural", "Residential", "Converted"].map((own) => (
-          <FilterRadio key={own} label={own} name="ownership" value={own} checked={ownership === own} onChange={setOwnership} />
         ))}
       </FilterGroup>
       <FilterGroup title="Max Budget">
