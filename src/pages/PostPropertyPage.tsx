@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Building2, Home, Map as MapIcon, CheckCircle2, ChevronRight, MapPin, FileText, ArrowLeft, PhoneCall } from "lucide-react";
+import { Building2, Home, Map as MapIcon, CheckCircle2, ChevronRight, MapPin, FileText, ArrowLeft, PhoneCall, User, Phone } from "lucide-react";
+import { createPublicInquiry } from "../lib/api";
 import { Seo } from "../seo/Seo";
 import { PAGE_SEO } from "../seo/pages";
 import { breadcrumbs } from "../seo/schema";
 import { BUSINESS } from "../seo/site";
 
-const STEPS = ["Property Type", "Location", "Documents"];
+const STEPS = ["Your Details", "Property Type", "Location", "Documents"];
 
 const ELIGIBILITY = [
   "Must be the legal owner or authorised agent.",
@@ -57,6 +58,9 @@ const PROPERTY_TYPES = [
 
 export function PostPropertyPage() {
   const [step, setStep] = useState(0);
+  const [ownerName, setOwnerName] = useState("");
+  const [ownerPhone, setOwnerPhone] = useState("");
+  const [stepError, setStepError] = useState<string | null>(null);
   const [propertyType, setPropertyType] = useState("Apartment");
   
   // Location form state
@@ -65,18 +69,40 @@ export function PostPropertyPage() {
 
   const handleNext = (e?: React.FormEvent) => {
     e?.preventDefault();
+    setStepError(null);
+    if (step === 0) {
+      if (!ownerName.trim()) {
+        setStepError("Please enter your full name.");
+        return;
+      }
+      if (!/^\d{10}$/.test(ownerPhone)) {
+        setStepError("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+    }
+    if (step === 2) {
+      // Save property listing lead to admin inquiries (non-blocking)
+      createPublicInquiry({
+        name: ownerName.trim(),
+        phone: ownerPhone,
+        message: `List Property Request — Type: ${propertyType}, Locality: ${locality.trim()}, Address: ${address.trim()}`,
+      }).catch(() => {});
+    }
     if (step < STEPS.length - 1) {
       setStep(step + 1);
     }
   };
 
   const handleBack = () => {
+    setStepError(null);
     if (step > 0) {
       setStep(step - 1);
     }
   };
 
   const whatsappMessage = encodeURIComponent(`Hi, I want to list my property.
+Name: ${ownerName.trim()}
+Phone: ${ownerPhone}
 Property Type: ${propertyType}
 City: Belagavi
 Locality / Area: ${locality}
@@ -94,7 +120,7 @@ Full Address: ${address}`);
           </h1>
           
           <div className="flex relative">
-            <div className="absolute left-[16.66%] right-[16.66%] top-5 -translate-y-1/2 h-1 bg-neutral-200 rounded-full z-0">
+            <div className="absolute left-[12.5%] right-[12.5%] top-5 -translate-y-1/2 h-1 bg-neutral-200 rounded-full z-0">
               <div 
                 className="h-full bg-neutral-900 rounded-full transition-all duration-500 ease-in-out"
                 style={{ width: `${(step / (STEPS.length - 1)) * 100}%` }}
@@ -128,9 +154,60 @@ Full Address: ${address}`);
           
           <div className="p-6 md:p-10">
             <form onSubmit={handleNext}>
-              
-              {/* STEP 1: PROPERTY TYPE */}
+              {stepError && (
+                <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-semibold">
+                  {stepError}
+                </div>
+              )}
+
+              {/* STEP 1: YOUR DETAILS */}
               {step === 0 && (
+                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <h2 className="text-2xl font-bold text-hive-ink mb-2">Your contact details</h2>
+                  <p className="text-neutral-500 mb-8">Tell us who to reach out to regarding this property.</p>
+
+                  <div className="space-y-6">
+                    <div>
+                      <label className="block text-xs font-bold text-neutral-500 uppercase tracking-widest mb-2">
+                        Full Name <span className="text-red-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
+                        <input
+                          type="text"
+                          value={ownerName}
+                          onChange={(e) => setOwnerName(e.target.value)}
+                          placeholder="Enter your full name"
+                          className="w-full bg-white border-2 border-neutral-200 rounded-2xl py-4 pl-12 pr-5 text-hive-ink font-medium focus:border-neutral-900 focus:ring-4 focus:ring-neutral-900/10 transition-all outline-none"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-neutral-500 uppercase tracking-widest mb-2">
+                        Phone Number <span className="text-red-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
+                        <input
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={10}
+                          pattern="[0-9]{10}"
+                          value={ownerPhone}
+                          onChange={(e) => setOwnerPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                          placeholder="10-digit mobile number"
+                          className="w-full bg-white border-2 border-neutral-200 rounded-2xl py-4 pl-12 pr-5 text-hive-ink font-medium focus:border-neutral-900 focus:ring-4 focus:ring-neutral-900/10 transition-all outline-none"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* STEP 2: PROPERTY TYPE */}
+              {step === 1 && (
                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <h2 className="text-2xl font-bold text-hive-ink mb-2">What kind of property are you listing?</h2>
                   <p className="text-neutral-500 mb-8">Select the category that best describes your property.</p>
@@ -161,8 +238,8 @@ Full Address: ${address}`);
                 </div>
               )}
 
-              {/* STEP 2: LOCATION */}
-              {step === 1 && (
+              {/* STEP 3: LOCATION */}
+              {step === 2 && (
                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <h2 className="text-2xl font-bold text-hive-ink mb-2">Where is it located?</h2>
                   <p className="text-neutral-500 mb-8">Help buyers find your property accurately.</p>
@@ -203,8 +280,8 @@ Full Address: ${address}`);
                 </div>
               )}
 
-              {/* STEP 3: DOCUMENTS */}
-              {step === 2 && (
+              {/* STEP 4: DOCUMENTS */}
+              {step === 3 && (
                 <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                   <div className="text-center mb-10">
                     <div className="w-16 h-16 bg-neutral-900 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-neutral-900/20 rotate-3">
@@ -270,7 +347,7 @@ Full Address: ${address}`);
               )}
 
               {/* Navigation Actions */}
-              {step < 2 && (
+              {step < 3 && (
                 <div className="flex items-center justify-between mt-10 pt-8 border-t border-neutral-100">
                   <button
                     type="button"
